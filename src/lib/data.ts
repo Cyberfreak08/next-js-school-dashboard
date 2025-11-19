@@ -917,147 +917,138 @@ export const announcementsData = [
 
 
 // YOU SHOULD CHANGE THE DATES OF THE EVENTS TO THE CURRENT DATE TO SEE THE EVENTS ON THE CALENDAR
-export const calendarEvents = [
+// using helper function to get current date events
+interface CalendarEvent {
+  title: string;
+  allDay: boolean;
+  start: Date;
+  end: Date;
+}
+
+// Helper to add days safely
+const addDays = (base: Date, days: number): Date => {
+  const date = new Date(base);
+  date.setDate(base.getDate() + days);
+  return date;
+};
+
+// Get today's date parts
+const today = new Date();
+const year = today.getFullYear();
+const month = today.getMonth();
+const day = today.getDate();
+
+export const calendarEvents: CalendarEvent[] = [
   {
     title: "Math",
     allDay: false,
-    start: new Date(2024, 7, 12, 8, 0),
-    end: new Date(2024, 7, 12, 8, 45),
+    start: new Date(year, month, day, 8, 0),
+    end: new Date(year, month, day, 8, 45),
   },
   {
     title: "English",
     allDay: false,
-    start: new Date(2024, 7, 12, 9, 0),
-    end: new Date(2024, 7, 12, 9, 45),
+    start: new Date(year, month, day, 9, 0),
+    end: new Date(year, month, day, 9, 45),
   },
   {
     title: "Biology",
     allDay: false,
-    start: new Date(2024, 7, 12, 10, 0),
-    end: new Date(2024, 7, 12, 10, 45),
+    start: new Date(year, month, day, 10, 0),
+    end: new Date(year, month, day, 10, 45),
   },
   {
     title: "Physics",
     allDay: false,
-    start: new Date(2024, 7, 12, 11, 0),
-    end: new Date(2024, 7, 12, 11, 45),
+    start: new Date(year, month, day, 11, 0),
+    end: new Date(year, month, day, 11, 45),
   },
   {
     title: "Chemistry",
     allDay: false,
-    start: new Date(2024, 7, 12, 13, 0),
-    end: new Date(2024, 7, 12, 13, 45),
+    start: new Date(year, month, day, 13, 0),
+    end: new Date(year, month, day, 13, 45),
   },
   {
     title: "History",
     allDay: false,
-    start: new Date(2024, 7, 12, 14, 0),
-    end: new Date(2024, 7, 12, 14, 45),
+    start: new Date(year, month, day, 14, 0),
+    end: new Date(year, month, day, 14, 45),
   },
+  // Day +1
   {
     title: "English",
     allDay: false,
-    start: new Date(2024, 7, 13, 9, 0),
-    end: new Date(2024, 7, 13, 9, 45),
+    start: new Date(addDays(today, 1).setHours(9, 0)),
+    end: new Date(addDays(today, 1).setHours(9, 45)),
   },
   {
     title: "Biology",
     allDay: false,
-    start: new Date(2024, 7, 13, 10, 0),
-    end: new Date(2024, 7, 13, 10, 45),
+    start: new Date(addDays(today, 1).setHours(10, 0)),
+    end: new Date(addDays(today, 1).setHours(10, 45)),
   },
   {
     title: "Physics",
     allDay: false,
-    start: new Date(2024, 7, 13, 11, 0),
-    end: new Date(2024, 7, 13, 11, 45),
+    start: new Date(addDays(today, 1).setHours(11, 0)),
+    end: new Date(addDays(today, 1).setHours(11, 45)),
   },
-
   {
     title: "History",
     allDay: false,
-    start: new Date(2024, 7, 13, 14, 0),
-    end: new Date(2024, 7, 13, 14, 45),
+    start: new Date(addDays(today, 1).setHours(14, 0)),
+    end: new Date(addDays(today, 1).setHours(14, 45)),
   },
+  // Day +2
   {
     title: "Math",
     allDay: false,
-    start: new Date(2024, 7, 14, 8, 0),
-    end: new Date(2024, 7, 14, 8, 45),
+    start: new Date(addDays(today, 2).setHours(8, 0)),
+    end: new Date(addDays(today, 2).setHours(8, 45)),
   },
   {
     title: "Biology",
     allDay: false,
-    start: new Date(2024, 7, 14, 10, 0),
-    end: new Date(2024, 7, 14, 10, 45),
-  },
-
-  {
-    title: "Chemistry",
-    allDay: false,
-    start: new Date(2024, 7, 14, 13, 0),
-    end: new Date(2024, 7, 14, 13, 45),
-  },
-  {
-    title: "History",
-    allDay: false,
-    start: new Date(2024, 7, 14, 14, 0),
-    end: new Date(2024, 7, 13, 14, 45),
-  },
-  {
-    title: "English",
-    allDay: false,
-    start: new Date(2024, 7, 15, 9, 0),
-    end: new Date(2024, 7, 15, 9, 45),
-  },
-  {
-    title: "Biology",
-    allDay: false,
-    start: new Date(2024, 7, 15, 10, 0),
-    end: new Date(2024, 7, 15, 10, 45),
-  },
-  {
-    title: "Physics",
-    allDay: false,
-    start: new Date(2024, 7, 15, 11, 0),
-    end: new Date(2024, 7, 15, 11, 45),
-  },
-
-  {
-    title: "History",
-    allDay: false,
-    start: new Date(2024, 7, 15, 14, 0),
-    end: new Date(2024, 7, 15, 14, 45),
-  },
-  {
-    title: "Math",
-    allDay: false,
-    start: new Date(2024, 7, 16, 8, 0),
-    end: new Date(2024, 7, 16, 8, 45),
-  },
-  {
-    title: "English",
-    allDay: false,
-    start: new Date(2024, 7, 16, 9, 0),
-    end: new Date(2024, 7, 16, 9, 45),
-  },
-
-  {
-    title: "Physics",
-    allDay: false,
-    start: new Date(2024, 7, 16, 11, 0),
-    end: new Date(2024, 7, 16, 11, 45),
+    start: new Date(addDays(today, 2).setHours(10, 0)),
+    end: new Date(addDays(today, 2).setHours(10, 45)),
   },
   {
     title: "Chemistry",
     allDay: false,
-    start: new Date(2024, 7, 16, 13, 0),
-    end: new Date(2024, 7, 16, 13, 45),
+    start: new Date(addDays(today, 2).setHours(13, 0)),
+    end: new Date(addDays(today, 2).setHours(13, 45)),
   },
   {
     title: "History",
     allDay: false,
-    start: new Date(2024, 7, 16, 14, 0),
-    end: new Date(2024, 7, 16, 14, 45),
+    start: new Date(addDays(today, 2).setHours(14, 0)),
+    end: new Date(addDays(today, 2).setHours(14, 45)),
+  },
+  // Day +3
+  {
+    title: "English",
+    allDay: false,
+    start: new Date(addDays(today, 3).setHours(9, 0)),
+    end: new Date(addDays(today, 3).setHours(9, 45)),
+  },
+  {
+    title: "Physics",
+    allDay: false,
+    start: new Date(addDays(today, 3).setHours(11, 0)),
+    end: new Date(addDays(today, 3).setHours(11, 45)),
+  },
+  {
+    title: "Chemistry",
+    allDay: false,
+    start: new Date(addDays(today, 3).setHours(13, 0)),
+    end: new Date(addDays(today, 3).setHours(13, 45)),
+  },
+  {
+    title: "History",
+    allDay: false,
+    start: new Date(addDays(today, 3).setHours(14, 0)),
+    end: new Date(addDays(today, 3).setHours(14, 45)),
   },
 ];
+
